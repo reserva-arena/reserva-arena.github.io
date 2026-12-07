@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<meta name="app-build" content="20261119104000"/>
-<meta name="app-build-perfis" content="admin"/>
+<meta name="app-build" content="20261207120000"/>
+<meta name="app-build-perfis" content="todos"/>
 <meta name="app-build-mensagem" content=""/>
 <title>Reserva de Espaços e Equipamentos – Colégio Arena</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -1208,6 +1208,7 @@ return`<div style="display:flex;gap:10px;padding:10px 12px;border-radius:8px;bac
 if(ps.modo==="semana"){
 const dias=[];let dc=h;
 while(dias.length<5){const dow=new Date(dc+"T12:00:00").getDay();if(dow!==0&&dow!==6&&isDiaLetivo(dc))dias.push(dc);dc=addDias(dc,1);if(dc>addDias(h,30))break;}
+if(!dias.length)dias.push(h);
 while(dias.length<5)dias.push(addDias(dias[dias.length-1],1));
 const nomes=dias.map(d=>{const dow=new Date(d+"T12:00:00").getDay();return["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"][dow]+"."});
 html+=`<div style="display:grid;grid-template-columns:repeat(5,minmax(80px,1fr));gap:6px;overflow-x:auto">`;
@@ -2532,7 +2533,10 @@ html+=`<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;paddin
 
 if(_P.modoVisu==="semana"){
 const diasLetivos=[];let dCursor=h;
-while(diasLetivos.length<5){const dow=new Date(dCursor+"T12:00:00").getDay();if(dow!==0&&dow!==6&&isDiaLetivo(dCursor))diasLetivos.push(dCursor);dCursor=addDias(dCursor,1);if(diasLetivos.length===0&&dCursor>addDias(h,30))break;}
+// Para de procurar dias letivos depois de 30 dias. Antes só parava se não achasse NENHUM: no fim
+// do ano letivo (poucos dias restantes) o laço seguia até a data ficar inválida e a tela travava.
+while(diasLetivos.length<5){const dow=new Date(dCursor+"T12:00:00").getDay();if(dow!==0&&dow!==6&&isDiaLetivo(dCursor))diasLetivos.push(dCursor);dCursor=addDias(dCursor,1);if(dCursor>addDias(h,30))break;}
+if(!diasLetivos.length)diasLetivos.push(h);
 while(diasLetivos.length<5)diasLetivos.push(addDias(diasLetivos[diasLetivos.length-1],1));
 const nomes=diasLetivos.map(d=>{const dow=new Date(d+"T12:00:00").getDay();return["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"][dow]+"."});
 const isMobSemana=window.innerWidth<768;
