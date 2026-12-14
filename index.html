@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<meta name="app-build" content="20261207120000"/>
+<meta name="app-build" content="20261214073000"/>
 <meta name="app-build-perfis" content="todos"/>
 <meta name="app-build-mensagem" content=""/>
 <title>Reserva de Espaços e Equipamentos – Colégio Arena</title>
@@ -388,6 +388,9 @@ NAO_LETIVOS.delete("2026-11-28"); // sábado — liberado a pedido (mesmo fora d
 // Fins de semana que excepcionalmente aceitam agendamento — SÓ para o perfil admin (o resto dos sábados/domingos segue bloqueado).
 const FDS_LIBERADOS = new Set(["2026-11-28"]);
 const NAO_LETIVOS_INICIAIS = new Set(["2026-06-19"]);
+// Semana de formação (14 a 18/12/2026): agendamentos abertos depois do fim do ano letivo, a pedido,
+// para apresentar o app. Para fechar, é só esvaziar esta lista.
+const SEMANA_FORMACAO = new Set(["2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18"]);
 
 // ─── HELPERS ─────────────────────────────────────────────────────────────────
 const fmtHoje=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;};
@@ -397,7 +400,7 @@ const[a,m,d]=data.split("-").map(Number);
 const dt=new Date(a,m-1,d),dow=dt.getDay();
 if((dow===0||dow===6)&&!(FDS_LIBERADOS.has(data)&&_usuario?.perfil==="admin"))return false;
 if(NAO_LETIVOS.has(data))return false;
-if(data<"2026-01-19"||data>"2026-12-10")return false;
+if(data<"2026-01-19"||(data>"2026-12-10"&&!SEMANA_FORMACAO.has(data)))return false;
 return true;
 }
 function isDiaLetivoTurma(data,turma){
