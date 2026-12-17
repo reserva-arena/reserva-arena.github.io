@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>O Reserva agora é o Agendamentos</title>
+<meta http-equiv="refresh" content="4;url=https://agendamentos-arena.vercel.app">
+<link rel="icon" href="/icon-192.png">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#0b6064,#07494c);padding:20px}
+.c{background:#fff;border-radius:22px;max-width:420px;width:100%;padding:32px 26px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+img{width:72px;height:72px;object-fit:contain}
+h1{font-size:22px;color:#1f3a3d;margin:16px 0 10px}
+p{font-size:16px;color:#4b5b5c;line-height:1.45}
+a{display:block;margin-top:24px;background:#0b6064;color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:14px;border-radius:14px}
+small{display:block;margin-top:14px;font-size:13px;color:#7a8a8a}
+</style>
+</head>
+<body>
+<div class="c">
+<img src="/icon-192.png" alt="Colégio Arena">
+<h1>O Reserva agora é o Agendamentos</h1>
+<p>O app de reservas mudou de endereço. O jeito de agendar continua o mesmo, e para entrar basta o seu <b>CPF</b> e a sua <b>data de nascimento</b>.</p>
+<a href="https://agendamentos-arena.vercel.app">Ir para o Agendamentos</a>
+<small>Você será levado automaticamente em alguns segundos.</small>
+</div>
+<script>
+// O Reserva instalado no celular: desliga o modo offline antigo e leva para o app novo.
+if("serviceWorker" in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});}).catch(function(){});}
+if(window.caches){caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});}).catch(function(){});}
+setTimeout(function(){location.replace("https://agendamentos-arena.vercel.app");},3000);
+</script>
+</body>
+</html>

@@ -1,20 +1,11 @@
-const CACHE_NAME = 'reserva-arena-v1781795080';
-
-self.addEventListener('install', evt => {
-  self.skipWaiting();
-});
-
+// O Reserva foi substituído pelo Agendamentos (17/12/2026).
+// Este arquivo apaga o modo offline antigo para o celular sempre buscar a página de aviso.
+self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', evt => {
   evt.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(keys.map(key => caches.delete(key)))
-    ).then(() => self.clients.claim())
-  );
-});
-
-self.addEventListener('fetch', evt => {
-  // Network-first: sempre busca da rede, cache só como fallback
-  evt.respondWith(
-    fetch(evt.request).catch(() => caches.match(evt.request))
+    caches.keys().then(keys => Promise.all(keys.map(k => caches.delete(k))))
+      .then(() => self.registration.unregister())
+      .then(() => self.clients.matchAll())
+      .then(cs => cs.forEach(c => c.navigate(c.url)))
   );
 });
